@@ -9,6 +9,8 @@ use ArrayIterator;
 use BadFunctionCallException;
 use InvalidArgumentException;
 use org\bovigo\vfs\vfsStream;
+use Override;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use RangeException;
 use RuntimeException;
@@ -18,11 +20,9 @@ use UnexpectedValueException;
 
 use function gettype;
 
-/**
- * @psalm-suppress PropertyNotSetInConstructor
- */
-class ExpectTest extends TestCase
+final class ExpectTest extends TestCase
 {
+    #[Override]
     protected function setUp(): void
     {
         Expect::resetCustomExceptions();
@@ -41,7 +41,7 @@ class ExpectTest extends TestCase
     {
         $value = false;
 
-        Expect::registerCustomException('isTrue', function() use (&$value) {
+        Expect::registerCustomException('isTrue', function () use (&$value) {
             $value = true;
         });
 
@@ -55,7 +55,7 @@ class ExpectTest extends TestCase
     {
         $value = false;
 
-        Expect::registerCustomException('isTrue', function() use (&$value) {
+        Expect::registerCustomException('isTrue', function () use (&$value) {
             $value = true;
             return false;
         });
@@ -87,9 +87,7 @@ class ExpectTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideIsTrueData
-     */
+    #[DataProvider('provideIsTrueData')]
     public function testIsTrueShouldThrowException(bool $value, bool $expectException): void
     {
         if ($expectException) {
@@ -111,9 +109,7 @@ class ExpectTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideIsFalseData
-     */
+    #[DataProvider('provideIsFalseData')]
     public function testIsFalseShouldThrowException(bool $value, bool $expectException): void
     {
         if ($expectException) {
@@ -146,15 +142,12 @@ class ExpectTest extends TestCase
             [true, false],
             [false, true],
             [new stdClass(), false],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNotEmptyData
-     * @param mixed $value
-     */
-    public function testIsNotEmptyShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNotEmptyData')]
+    public function testIsNotEmptyShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -186,15 +179,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNumericData
-     * @param mixed $value
-     */
-    public function testIsNumericShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNumericData')]
+    public function testIsNumericShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -226,15 +216,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsIntData
-     * @param mixed $value
-     */
-    public function testIsIntShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsIntData')]
+    public function testIsIntShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -266,15 +253,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsFloatData
-     * @param mixed $value
-     */
-    public function testIsFloatShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsFloatData')]
+    public function testIsFloatShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -306,15 +290,12 @@ class ExpectTest extends TestCase
             [true, false],
             [false, false],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsBoolData
-     * @param mixed $value
-     */
-    public function testIsBoolShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsBoolData')]
+    public function testIsBoolShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -346,15 +327,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), false],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsObjectData
-     * @param mixed $value
-     */
-    public function testIsObjectShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsObjectData')]
+    public function testIsObjectShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -386,15 +364,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsStringData
-     * @param mixed $value
-     */
-    public function testIsStringShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsStringData')]
+    public function testIsStringShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -426,15 +401,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsArrayData
-     * @param mixed $value
-     */
-    public function testIsArrayShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsArrayData')]
+    public function testIsArrayShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -466,15 +438,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), false],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsInstanceOfData
-     * @param mixed $value
-     */
-    public function testIsInstanceOfShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsInstanceOfData')]
+    public function testIsInstanceOfShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -506,15 +475,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNullData
-     * @param mixed $value
-     */
-    public function testIsNullShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNullData')]
+    public function testIsNullShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -546,15 +512,12 @@ class ExpectTest extends TestCase
             [false, false],
             [false, false],
             [new stdClass(), false],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNotNullData
-     * @param mixed $value
-     */
-    public function testIsNotNullShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNotNullData')]
+    public function testIsNotNullShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -586,14 +549,12 @@ class ExpectTest extends TestCase
             [true, 5, true],
             [false, 5, true],
             [new stdClass(), 5, true],
-            [function() {}, 5, true],
+            [function () {}, 5, true],
             [5.0, 5.1, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsLowerThanData
-     */
+    #[DataProvider('provideIsLowerThanData')]
     public function testIsLowerThanShouldThrowException(mixed $value, int|float $maxValue, bool $expectException): void
     {
         if ($expectException) {
@@ -626,14 +587,12 @@ class ExpectTest extends TestCase
             [true, 5, true],
             [false, 5, true],
             [new stdClass(), 5, true],
-            [function() {}, 5, true],
+            [function () {}, 5, true],
             [5.1, 5.1, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsLowerThanOrEqualData
-     */
+    #[DataProvider('provideIsLowerThanOrEqualData')]
     public function testIsLowerThanOrEqualShouldThrowException(mixed $value, int|float $maxValue, bool $expectException): void
     {
         if ($expectException) {
@@ -666,14 +625,12 @@ class ExpectTest extends TestCase
             [true, 5, true],
             [false, 5, true],
             [new stdClass(), 5, true],
-            [function() {}, 5, true],
+            [function () {}, 5, true],
             [5.1, 5.0, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsGreaterThanData
-     */
+    #[DataProvider('provideIsGreaterThanData')]
     public function testIsGreaterThanOShouldThrowException(mixed $value, int|float $minValue, bool $expectException): void
     {
         if ($expectException) {
@@ -706,14 +663,12 @@ class ExpectTest extends TestCase
             [true, 5, true],
             [false, 5, true],
             [new stdClass(), 5, true],
-            [function() {}, 5, true],
+            [function () {}, 5, true],
             [5.1, 5.1, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsGreaterThanOrEqualData
-     */
+    #[DataProvider('provideIsGreaterThanOrEqualData')]
     public function testIsGreaterThanOrEqualShouldThrowException(mixed $value, int|float $minValue, bool $expectException): void
     {
         if ($expectException) {
@@ -746,15 +701,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsCallableData
-     * @param mixed $value
-     */
-    public function testIsCallableShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsCallableData')]
+    public function testIsCallableShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(BadFunctionCallException::class);
@@ -786,15 +738,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsInvokableData
-     * @param mixed $value
-     */
-    public function testIsInvokableShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsInvokableData')]
+    public function testIsInvokableShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(BadFunctionCallException::class);
@@ -826,18 +775,15 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
             [1, false],
             [2, false],
             [3, false],
         ];
     }
 
-    /**
-     * @dataProvider provideHasArrayValueData
-     * @param mixed $value
-     */
-    public function testHasArrayValueShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideHasArrayValueData')]
+    public function testHasArrayValueShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -871,16 +817,14 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
             [1, false],
             [2, false],
             [3, false],
         ];
     }
 
-    /**
-     * @dataProvider provideHasArrayKeyData
-     */
+    #[DataProvider('provideHasArrayKeyData')]
     public function testHasArrayKeyShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
@@ -999,15 +943,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsCountableData
-     * @param mixed $value
-     */
-    public function testIsCountableShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsCountableData')]
+    public function testIsCountableShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -1039,15 +980,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsIterableData
-     * @param mixed $value
-     */
-    public function testIsIterableShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsIterableData')]
+    public function testIsIterableShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -1079,15 +1017,12 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
         ];
     }
 
-    /**
-     * @dataProvider provideIsResourceData
-     * @param mixed $value
-     */
-    public function testIsResourceShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsResourceData')]
+    public function testIsResourceShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -1119,16 +1054,13 @@ class ExpectTest extends TestCase
             [true, true],
             [false, true],
             [new stdClass(), true],
-            [function() {}, true],
+            [function () {}, true],
             [new class extends stdClass {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsSubclassOfData
-     * @param mixed $value
-     */
-    public function testIsSubclassOfShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsSubclassOfData')]
+    public function testIsSubclassOfShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(UnexpectedValueException::class);
@@ -1160,15 +1092,12 @@ class ExpectTest extends TestCase
             [true, false],
             [false, true],
             [new stdClass(), false],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNotFalseData
-     * @param mixed $value
-     */
-    public function testIsNotFalseShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNotFalseData')]
+    public function testIsNotFalseShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -1200,15 +1129,12 @@ class ExpectTest extends TestCase
             [false, false],
             [true, true],
             [new stdClass(), false],
-            [function() {}, false],
+            [function () {}, false],
         ];
     }
 
-    /**
-     * @dataProvider provideIsNotTrueData
-     * @param mixed $value
-     */
-    public function testIsNotTrueShouldThrowException($value, bool $expectException): void
+    #[DataProvider('provideIsNotTrueData')]
+    public function testIsNotTrueShouldThrowException(mixed $value, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);
@@ -1231,7 +1157,7 @@ class ExpectTest extends TestCase
             [
                 [1, 2, 3],
                 /** @param mixed $item */
-                function($item) {
+                function ($item) {
                     return gettype($item) === 'integer';
                 },
                 false
@@ -1239,7 +1165,7 @@ class ExpectTest extends TestCase
             [
                 ['1', '2', 3],
                 /** @param mixed $item */
-                function($item) {
+                function ($item) {
                     return gettype($item) === 'string';
                 },
                 true
@@ -1247,12 +1173,8 @@ class ExpectTest extends TestCase
         ];
     }
 
-    /**
-     * @dataProvider provideIsIterableOfData
-     * @param mixed $value
-     * @param string|callable $type
-     */
-    public function testIsIterableOfShouldThrowException(iterable $iterable, $type, bool $expectException): void
+    #[DataProvider('provideIsIterableOfData')]
+    public function testIsIterableOfShouldThrowException(iterable $iterable, string|callable $type, bool $expectException): void
     {
         if ($expectException) {
             self::expectException(InvalidArgumentException::class);

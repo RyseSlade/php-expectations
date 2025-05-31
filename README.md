@@ -7,7 +7,7 @@ Reduce lines of code with this expectations library. Use expectations for condit
 
 ### Requirements
 
-PHP 8
+PHP 8.3+
 
 ### Usage examples
 

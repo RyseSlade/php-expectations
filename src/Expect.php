@@ -31,6 +31,9 @@ use function is_string;
 use function is_subclass_of;
 use function is_writable;
 
+/**
+ * @psalm-suppress ClassMustBeFinal
+ */
 class Expect
 {
     /** @var array<string, class-string<Throwable>|callable> */
