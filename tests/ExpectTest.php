@@ -5,10 +5,10 @@ declare(strict_types=1);
 namespace Aedon\Test;
 
 use Aedon\Expect;
+use Aedon\VFS\VirtualFileSystem;
 use ArrayIterator;
 use BadFunctionCallException;
 use InvalidArgumentException;
-use org\bovigo\vfs\vfsStream;
 use Override;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
@@ -842,84 +842,84 @@ final class ExpectTest extends TestCase
 
     public function testIsFileShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         Expect::isFile($value);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         self::expectException(InvalidArgumentException::class);
         Expect::isFile($value);
     }
 
     public function testIsReadableFileShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         Expect::isReadableFile($value);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         self::expectException(InvalidArgumentException::class);
         Expect::isReadableFile($value);
     }
 
     public function testIsWritableFileShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         Expect::isWritableFile($value);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         self::expectException(InvalidArgumentException::class);
         Expect::isWritableFile($value);
     }
 
     public function testIsPathShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         Expect::isPath($value);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         self::expectException(InvalidArgumentException::class);
         Expect::isPath($value);
     }
 
     public function testIsReadablePathShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         Expect::isReadablePath($value);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         self::expectException(InvalidArgumentException::class);
         Expect::isReadablePath($value);
     }
 
     public function testIsWritablePathShouldThrowException(): void
     {
-        $vfs = vfsStream::setup('var', null, [
+        $vfs = VirtualFileSystem::create([
             'test.log' => '',
         ]);
 
-        $value = $vfs->url();
+        $value = $vfs->path('');
         Expect::isWritablePath($value);
 
-        $value = $vfs->getChild('var/test.log')->url();
+        $value = $vfs->path('test.log');
         self::expectException(InvalidArgumentException::class);
         Expect::isWritablePath($value);
     }
